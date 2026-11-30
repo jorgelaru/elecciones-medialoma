@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voto Electrónico - I.E.P. MEDIA LOMA</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; margin: 0; padding: 0; text-align: center; }
+        header { background: #8e44ad; color: white; padding: 16px 10px; font-weight: bold; }
+        header h1 { margin: 0; font-size: 18px; }
+        header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+        .contenedor { max-width: 500px; margin: 15px auto; padding: 12px; }
+        .tarjeta { background: white; padding: 20px 15px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        input[type="tel"] { width: 85%; padding: 14px; font-size: 22px; text-align: center; border: 2px solid #8e44ad; border-radius: 8px; margin: 15px 0; font-weight: bold; letter-spacing: 3px; }
+        .btn-principal { background: #8e44ad; color: white; border: none; padding: 15px 25px; font-size: 16px; font-weight: bold; border-radius: 8px; width: 92%; cursor: pointer; }
+        .btn-principal:disabled { background: #888; }
+        .candidato-box { border: 2px solid #8e44ad; border-radius: 10px; margin-bottom: 16px; overflow: hidden; background: #fff; }
+        .candidato-titulo { background: #8e44ad; color: white; padding: 7px 10px; font-weight: bold; font-size: 15px; }
+        .candidato-nombre { background: #eef3f8; color: #8e44ad; padding: 6px 10px; font-weight: bold; font-size: 14px; border-bottom: 1px solid #d0d9e2; }
+        .imagenes-fila { display: flex; justify-content: space-around; padding: 10px; gap: 10px; }
+        .imagenes-fila img { width: 46%; height: 140px; object-fit: contain; background: #fff; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; }
+        .imagenes-fila img:active { transform: scale(0.96); border-color: #8e44ad; }
+        .etiquetas { display: flex; justify-content: space-around; padding-bottom: 7px; font-size: 12px; color: #555; font-weight: bold; }
+        .btn-blanco { background: #dce1e6; color: #222; border: 1px solid #bbb; padding: 14px; font-size: 15px; font-weight: bold; border-radius: 8px; width: 100%; cursor: pointer; margin-top: 5px; }
+        .oculto { display: none; }
+        #mensaje { margin-top: 15px; font-weight: bold; color: #b00020; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>I.E.P. MEDIA LOMA</h1>
+    <p>MUNICIPIO ESCOLAR 2026 - VOTO MÓVIL</p>
+</header>
+
+<div class="contenedor">
+    <!-- PANTALLA 1: INGRESO DE DNI -->
+    <div id="pantallaLogin" class="tarjeta">
+        <h2 style="margin-top:0; color:#8e44ad;">Ingresa tu DNI</h2>
+        <p style="font-size:14px; color:#555;">Digita tus 8 dígitos para acceder a la cédula</p>
+        <input type="tel" id="txtDni" maxlength="8" placeholder="Ej: 74128563">
+        <button class="btn-principal" id="btnIngresar" onclick="verificarDni()">INGRESAR A VOTAR</button>
+        <div id="mensaje"></div>
+    </div>
+
+    <!-- PANTALLA 2: CÉDULA DE VOTACIÓN (3 CANDIDATOS OFICIALES) -->
+    <div id="pantallaVoto" class="tarjeta oculto">
+        <p id="saludoAlumno" style="font-weight:bold; color:#8e44ad; margin-top:0;"></p>
+        <p style="font-size:13px; color:#444; margin-bottom:12px;">Toca la <b>FOTO</b> o el <b>SÍMBOLO</b> de tu candidato:</p>
+
+        <!-- LISTA 1 -->
+        <div class="candidato-box">
+            <div class="candidato-titulo">LISTA 1</div>
+            <div class="candidato-nombre">Luis Fernando Tuesta Grandez</div>
+            <div class="imagenes-fila">
+                <img src="foto1.jpg" alt="Foto Lista 1" onclick="registrarVoto('lista1', 'LISTA 1 - Luis Fernando Tuesta Grandez')">
+                <img src="simbolo1.jpg" alt="Símbolo Lista 1" onclick="registrarVoto('lista1', 'LISTA 1 - Luis Fernando Tuesta Grandez')">
+            </div>
+            <div class="etiquetas"><span>FOTO</span><span>SÍMBOLO</span></div>
+        </div>
+
+        <!-- LISTA 2 -->
+        <div class="candidato-box">
+            <div class="candidato-titulo">LISTA 2</div>
+            <div class="candidato-nombre">Gean Martin Rios Salas</div>
+            <div class="imagenes-fila">
+                <img src="foto2.jpg" alt="Foto Lista 2" onclick="registrarVoto('lista2', 'LISTA 2 - Gean Martin Rios Salas')">
+                <img src="simbolo2.jpg" alt="Símbolo Lista 2" onclick="registrarVoto('lista2', 'LISTA 2 - Gean Martin Rios Salas')">
+            </div>
+            <div class="etiquetas"><span>FOTO</span><span>SÍMBOLO</span></div>
+        </div>
+
+        <!-- LISTA 3 -->
+        <div class="candidato-box">
+            <div class="candidato-titulo">LISTA 3</div>
+            <div class="candidato-nombre">Anahi Celeste Vasquez Marichi</div>
+            <div class="imagenes-fila">
+                <img src="foto3.jpg" alt="Foto Lista 3" onclick="registrarVoto('lista3', 'LISTA 3 - Anahi Celeste Vasquez Marichi')">
+                <img src="simbolo3.jpg" alt="Símbolo Lista 3" onclick="registrarVoto('lista3', 'LISTA 3 - Anahi Celeste Vasquez Marichi')">
+            </div>
+            <div class="etiquetas"><span>FOTO</span><span>SÍMBOLO</span></div>
+        </div>
+
+        <button class="btn-blanco" onclick="registrarVoto('blanco', 'VOTO EN BLANCO')">VOTAR EN BLANCO</button>
+    </div>
+</div>
+
+<script>
+    const FIREBASE_URL = "https://medialoma-elecciones2026-default-rtdb.firebaseio.com";
+    let dniActual = "";
+
+    async function verificarDni() {
+        const dni = document.getElementById("txtDni").value.trim();
+        const msg = document.getElementById("mensaje");
+        const btn = document.getElementById("btnIngresar");
+
+        if (dni.length < 8) {
+            msg.textContent = "Por favor, ingresa los 8 dígitos de tu DNI.";
+            return;
+        }
+
+        btn.disabled = true;
+        msg.style.color = "#8e44ad";
+        msg.textContent = "Verificando en el padrón...";
+
+        try {
+            const resp = await fetch(`${FIREBASE_URL}/padron/${dni}.json`);
+            const datos = await resp.json();
+
+            if (!datos) {
+                msg.style.color = "#b00020";
+                msg.textContent = "El DNI no se encuentra en el padrón electoral.";
+                btn.disabled = false;
+                return;
+            }
+
+            if (datos.votoEmitido === true) {
+                msg.style.color = "#b00020";
+                msg.textContent = "Este DNI ya emitió su voto anteriormente.";
+                btn.disabled = false;
+                return;
+            }
+
+            dniActual = dni;
+            document.getElementById("saludoAlumno").textContent = "Bienvenido(a): " + datos.nombre;
+            document.getElementById("pantallaLogin").classList.add("oculto");
+            document.getElementById("pantallaVoto").classList.remove("oculto");
+            msg.textContent = "";
+        } catch (e) {
+            msg.style.color = "#b00020";
+            msg.textContent = "Error: " + e.message;
+        }
+        btn.disabled = false;
+    }
+
+    async function registrarVoto(claveLista, nombreLista) {
+        if (!confirm("¿Confirmas tu voto por:\n" + nombreLista + "?")) return;
+
+        try {
+            const respVotos = await fetch(`${FIREBASE_URL}/votos/${claveLista}.json`);
+            const votosActuales = (await respVotos.json()) || 0;
+
+            await fetch(`${FIREBASE_URL}/votos/${claveLista}.json`, {
+                method: "PUT",
+                body: JSON.stringify(votosActuales + 1)
+            });
+
+            await fetch(`${FIREBASE_URL}/padron/${dniActual}.json`, {
+                method: "PATCH",
+                body: JSON.stringify({ votoEmitido: true })
+            });
+
+            alert("¡Tu voto ha sido registrado con éxito!");
+            document.getElementById("txtDni").value = "";
+            document.getElementById("pantallaVoto").classList.add("oculto");
+            document.getElementById("pantallaLogin").classList.remove("oculto");
+        } catch (e) {
+            alert("Error de conexión al guardar tu voto. Intenta de nuevo.");
+        }
+    }
+</script>
+
+</body>
+</html>
